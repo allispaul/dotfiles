@@ -20,5 +20,6 @@
 	clean = git-lfs clean -- %f
 [init]
 	defaultBranch = main
-[url "git@github.com:REDACTED/"]
-	insteadOf = https://github.com/REDACTED/
+# Machine-specific settings, written by bootstrap.sh (a missing file is ignored)
+[include]
+	path = ~/.gitconfig_local
