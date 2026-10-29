@@ -233,21 +233,18 @@ install_linux() {
     git config --file "$HOME/.gitconfig_local" --add credential.https://github.com.helper '!gh auth git-credential'
   fi
 
-  # REDACTED's engine forks (private, so they need `gh auth login` first). Blobs
+  # REDACTED's REDACTED fork (private, so it needs `gh auth login` first). Blobs
   # are fetched on demand and LFS files skipped (`git lfs pull` gets them), since
-  # REDACTED is several GB. A failed clone shouldn't stop the rest of the boot.
-  local fork
-  if gh auth status &>/dev/null; then
-    for fork in REDACTED REDACTED; do
-      if [[ ! -d "$HOME/$fork" ]]; then
-        echo "Cloning REDACTED/$fork..."
-        GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none \
-          "https://github.com/REDACTED/$fork.git" "$HOME/$fork" ||
-          echo "WARNING: couldn't clone REDACTED/$fork, skipping."
-      fi
-    done
-  else
-    echo "WARNING: gh isn't logged in, so skipping the REDACTED fork clones."
+  # it's several GB. A failed clone shouldn't stop the rest of the boot.
+  if [[ ! -d "$HOME/REDACTED" ]]; then
+    if gh auth status &>/dev/null; then
+      echo "Cloning REDACTED/REDACTED..."
+      GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none \
+        https://github.com/REDACTED/REDACTED.git "$HOME/REDACTED" ||
+        echo "WARNING: couldn't clone REDACTED/REDACTED, skipping."
+    else
+      echo "WARNING: gh isn't logged in, so skipping the REDACTED/REDACTED clone."
+    fi
   fi
 
   # Claude Code (installs to ~/.local/bin)
