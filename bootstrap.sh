@@ -233,13 +233,16 @@ install_linux() {
     git config --file "$HOME/.gitconfig_local" --add credential.https://github.com.helper '!gh auth git-credential'
   fi
 
-  # REDACTED's REDACTED fork (private, so it needs `gh auth login` first). Blobs
-  # are fetched on demand and LFS files skipped (`git lfs pull` gets them), since
-  # it's several GB. A failed clone shouldn't stop the rest of the boot.
+  # REDACTED's REDACTED fork (private, so it needs `gh auth login` first), on the
+  # branch prod's image is built from (REDACTED in the monorepo's
+  # REDACTED not the
+  # repo's default branch. Blobs are fetched on demand and LFS files skipped
+  # (`git lfs pull` gets them), since it's several GB. A failed clone shouldn't
+  # stop the rest of the boot.
   if [[ ! -d "$HOME/REDACTED" ]]; then
     if gh auth status &>/dev/null; then
       echo "Cloning REDACTED/REDACTED..."
-      GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none \
+      GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none --branch REDACTED \
         https://github.com/REDACTED/REDACTED.git "$HOME/REDACTED" ||
         echo "WARNING: couldn't clone REDACTED/REDACTED, skipping."
     else
