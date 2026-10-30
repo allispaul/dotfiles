@@ -226,30 +226,6 @@ install_linux() {
     ln -s "$local_opt/bat-extras/bin/batman" "$local_bin/batman"
   fi
 
-  # Pods have no ssh client or GitHub key, so git uses gh's token over HTTPS.
-  # The empty value resets the generic helper for github.com.
-  if command -v gh &>/dev/null; then
-    git config --file "$HOME/.gitconfig_local" --replace-all credential.https://github.com.helper ''
-    git config --file "$HOME/.gitconfig_local" --add credential.https://github.com.helper '!gh auth git-credential'
-  fi
-
-  # REDACTED's REDACTED fork (private, so it needs `gh auth login` first), on the
-  # branch prod's image is built from (REDACTED in the monorepo's
-  # REDACTED not the
-  # repo's default branch. Blobs are fetched on demand and LFS files skipped
-  # (`git lfs pull` gets them), since it's several GB. A failed clone shouldn't
-  # stop the rest of the boot.
-  if [[ ! -d "$HOME/REDACTED" ]]; then
-    if gh auth status &>/dev/null; then
-      echo "Cloning REDACTED/REDACTED..."
-      GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none --branch REDACTED \
-        https://github.com/REDACTED/REDACTED.git "$HOME/REDACTED" ||
-        echo "WARNING: couldn't clone REDACTED/REDACTED, skipping."
-    else
-      echo "WARNING: gh isn't logged in, so skipping the REDACTED/REDACTED clone."
-    fi
-  fi
-
   # Claude Code (installs to ~/.local/bin)
   if [[ ! -x "$local_bin/claude" ]]; then
     echo "Installing Claude Code..."
@@ -271,6 +247,14 @@ esac
 if [[ ! -x "$HOME/.proto/bin/proto" ]]; then
   echo "Installing proto..."
   bash <(curl -fsSL https://moonrepo.dev/install/proto.sh) --yes --no-modify-profile
+fi
+
+# REDACTED's dev pods run in the REDACTED namespace. The service account's
+# namespace file is visible from any session; POD_NAMESPACE isn't over ssh.
+if [[ "$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace 2>/dev/null)" == REDACTED ||
+  "${POD_NAMESPACE:-}" == REDACTED ]]; then
+  echo "REDACTED dev pod detected, running REDACTED-pod.sh..."
+  "$DOTFILES_DIR/REDACTED-pod.sh"
 fi
 
 echo ""
