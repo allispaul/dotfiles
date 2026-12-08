@@ -17,6 +17,9 @@ DOTFILES=(
   .tmux.conf
   .vimrc
   .config/nvim
+  # Per skill, since Claude Code keeps its own synced skills in ~/.claude/skills
+  .claude/skills/claudemeal
+  .claude/skills/teachme
 )
 
 echo "Dotfiles dir: $DOTFILES_DIR"
@@ -248,6 +251,21 @@ if [[ ! -x "$HOME/.proto/bin/proto" ]]; then
   echo "Installing proto..."
   bash <(curl -fsSL https://moonrepo.dev/install/proto.sh) --yes --no-modify-profile
 fi
+
+# Claude Code plugins (skipped if already installed)
+install_claude_plugin() {
+  local name="$1" repo="$2"
+  shift 2
+  if grep -q "$name@$name" <<<"$(claude plugin list 2>/dev/null)"; then
+    return
+  fi
+  echo "Installing Claude Code plugin $name..."
+  claude plugin install "$name" --marketplace "$repo" "$@" ||
+    echo "WARNING: couldn't install Claude Code plugin $name, skipping."
+}
+
+install_claude_plugin caveman JuliusBrussee/caveman
+install_claude_plugin ponytail DietrichGebert/ponytail --config ledger=false --config sendNames=false
 
 # REDACTED's dev pods run in the REDACTED namespace. The service account's
 # namespace file is visible from any session; POD_NAMESPACE isn't over ssh.
