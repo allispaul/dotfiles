@@ -147,6 +147,7 @@ install_linux() {
     fd-find
     git
     git-lfs
+    nodejs
     ripgrep
     shellcheck
     tmux
