@@ -58,11 +58,6 @@ echo ""
 install_macos() {
   local brew_bin="/opt/homebrew/bin/brew"
 
-  # REDACTED' private Homebrew tap clones in a sandbox that can't use gh's
-  # credential helper, so fetch REDACTED repos over SSH on the Mac
-  git config --file "$HOME/.gitconfig_local" \
-    url."git@github.com:REDACTED/".insteadOf https://github.com/REDACTED/
-
   # Install Homebrew if it isn't already installed
   if [[ ! -x "$brew_bin" ]]; then
     echo "Installing Homebrew..."
@@ -267,14 +262,6 @@ install_claude_plugin() {
 
 install_claude_plugin caveman JuliusBrussee/caveman
 install_claude_plugin ponytail DietrichGebert/ponytail --config ledger=false --config sendNames=false
-
-# REDACTED's dev pods run in the REDACTED namespace. The service account's
-# namespace file is visible from any session; POD_NAMESPACE isn't over ssh.
-if [[ "$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace 2>/dev/null)" == REDACTED ||
-  "${POD_NAMESPACE:-}" == REDACTED ]]; then
-  echo "REDACTED dev pod detected, running REDACTED-pod.sh..."
-  "$DOTFILES_DIR/REDACTED-pod.sh"
-fi
 
 echo ""
 echo "Done."
